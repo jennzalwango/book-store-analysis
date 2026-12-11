@@ -3,6 +3,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
+sns.set_theme(style="whitegrid", palette="muted")
+
 # =====================================
 # 1. LOAD RAW DATA
 # =====================================
@@ -206,11 +208,9 @@ plt.show()
 # =====================================
 
 plt.figure(figsize=(8, 5))
+colors = ["#d73027", "#fc8d59", "#fee08b", "#91cf60", "#1a9850"]
+sns.countplot(data=df, x="rating", hue="rating", palette=colors, legend=False)
 
-sns.countplot(
-    data=df,
-    x="rating"
-)
 
 plt.title("Distribution of Book Ratings")
 plt.xlabel("Rating (1-5 stars)")
